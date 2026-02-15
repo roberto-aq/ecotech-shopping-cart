@@ -1,13 +1,18 @@
 import { IoIosCart, IoIosHeart } from 'react-icons/io';
 import type { Product } from '../types';
 import { formatCurrency } from '../utils';
+import { useCartStore } from '../store/cart.store';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const handleAddToCart = () => {};
+  const addToCart = useCartStore(state => state.addToCart);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+  };
 
   return (
     <div className='group bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:shadow-xl transition-all duration-300 flex flex-col'>

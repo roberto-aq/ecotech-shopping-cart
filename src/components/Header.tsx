@@ -1,8 +1,12 @@
 import { BiLeaf, BiSearch } from 'react-icons/bi';
 import { IoIosCart } from 'react-icons/io';
 import { IoPersonOutline } from 'react-icons/io5';
+import { selectTotalItems, useCartStore } from '../store/cart.store';
 
 export const Header = () => {
+  const openCart = useCartStore(state => state.openCart);
+  const totalItems = useCartStore(selectTotalItems);
+
   return (
     <header className='sticky top-0 z-40 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -47,10 +51,13 @@ export const Header = () => {
               </a>
             </nav>
             <div className='flex items-center gap-4 border-l border-slate-200 dark:border-slate-800 pl-6'>
-              <button className='relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all cursor-pointer'>
+              <button
+                className='relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all cursor-pointer'
+                onClick={openCart}
+              >
                 <IoIosCart className='text-xl' />
                 <span className='absolute -top-1 -right-1.5 size-5 bg-primary text-white text-[10px] flex items-center justify-center rounded-full border-2 border-white dark:border-background-dark'>
-                  {0}
+                  {totalItems}
                 </span>
               </button>
               <button className='p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all'>
